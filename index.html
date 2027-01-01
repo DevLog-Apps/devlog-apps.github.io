@@ -4,17 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="HHnJFWuP10lQY2YPgIE7TCUlqJxRiNo0QCKK0wZ6CpY" />
-  <title>DevLog — Mobile &amp; Web Application Studio</title>
-  <meta name="description" content="Official website of DevLog (데브로그), an independent mobile and web application studio.">
+  <title>DevLog — Mobile &amp; Web Software Studio</title>
+  <meta name="description" content="데브로그(DevLog) 공식 홈페이지 — 일상의 기록과 즐거움을 만드는 모바일 앱·웹 소프트웨어 스튜디오입니다.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/devlog-icon.png">
+  <meta property="og:title" content="DevLog — Mobile &amp; Web Software Studio">
+  <meta property="og:description" content="데브로그(DevLog) 공식 홈페이지 — PortfolioLog, RiddleLog 등 모바일 앱과 웹 서비스를 개발·운영합니다.">
+  <meta property="og:image" content="https://devlog-apps.github.io/assets/devlog-logo.png">
+  <meta property="og:url" content="https://devlog-apps.github.io/">
   <style>
     :root {
       --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --text: #1e293b;
       --muted: #475569;
+      --subtle: #64748b;
       --border: #e2e8f0;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --sky: #0284c7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -22,129 +31,398 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .container { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
-    header {
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
     }
-    .brand { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
     .brand span { color: var(--accent); }
-    nav { display: flex; gap: 20px; font-size: 0.95rem; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
     nav a:hover { color: var(--accent); }
-    .hero { margin-bottom: 44px; }
-    .hero h1 { font-size: 2rem; line-height: 1.3; margin-bottom: 14px; letter-spacing: -0.02em; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 680px; }
-    .hero .en { margin-top: 8px; font-size: 0.95rem; }
-    .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; }
-    .grid {
+
+    main { flex: 1; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+
+    .hero {
+      padding: 72px 0 56px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.28;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 600px;
+    }
+    .hero p.en {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: var(--subtle);
+    }
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-mark {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-mark-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-mark-card img {
+      width: 170px;
+      height: 170px;
+      display: block;
+    }
+
+    section.block { padding: 36px 0; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .section-head p { color: var(--subtle); font-size: 0.93rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
-      margin-bottom: 44px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 24px;
     }
     .badge {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.93rem; }
-    .card .en { margin-top: 6px; font-size: 0.87rem; }
-    .info-box {
-      background: var(--card);
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .card p.en { margin-top: 6px; font-size: 0.87rem; color: var(--subtle); }
+
+    .contact-banner {
+      margin: 24px 0 56px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 40px;
-    }
-    .info-list { list-style: none; display: grid; gap: 8px; font-size: 0.94rem; color: var(--muted); }
-    .info-list strong { color: var(--text); display: inline-block; min-width: 110px; }
-    .info-list a { color: var(--accent); text-decoration: none; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
+      border-radius: 16px;
+      padding: 28px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .contact-banner h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 4px; }
+    .contact-banner p { color: var(--muted); font-size: 0.94rem; }
+
+    footer.site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 48px 0 32px;
+      margin-top: auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.3fr 0.9fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .footer-brand img {
+      width: 28px;
+      height: 28px;
+      background: #ffffff;
+      border-radius: 7px;
+      padding: 3px;
+    }
+    .footer-desc { font-size: 0.89rem; color: #94a3b8; line-height: 1.6; }
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .footer-info {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.87rem;
+      color: #94a3b8;
+    }
+    .footer-info strong { color: #e2e8f0; font-weight: 600; margin-right: 6px; }
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: #38bdf8; }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-size: 0.83rem;
+      color: #64748b;
     }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
-    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 44px 0 36px; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero-mark { order: -1; justify-content: flex-start; }
+      .hero-mark-card { padding: 20px; border-radius: 18px; }
+      .hero-mark-card img { width: 96px; height: 96px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">Dev<span>Log</span></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <img src="/assets/devlog-icon.png" alt="DevLog Logo">
+        Dev<span>Log</span>
+      </a>
       <nav>
-        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#apps">Apps</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Service</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero">
-      <h1>일상의 기록과 즐거움을 만드는<br>소프트웨어 스튜디오, 데브로그(DevLog)</h1>
-      <p>모바일 애플리케이션과 웹 서비스를 기획·개발하고 운영합니다.</p>
-      <p class="en">DevLog is an independent software studio building and operating practical mobile apps and web services.</p>
-    </section>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <span class="hero-eyebrow">Mobile &amp; Web Software Studio</span>
+          <h1>일상의 기록과 즐거움을 만드는<br>소프트웨어 스튜디오, 데브로그</h1>
+          <p>데브로그(DevLog)는 사용자가 매일 편하게 활용할 수 있는 모바일 애플리케이션과 웹 서비스를 직접 기획·개발하고 운영합니다.</p>
+          <p class="en">DevLog is an independent software studio designing, building, and operating practical mobile applications and web services.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apps">서비스 살펴보기</a>
+            <a class="btn btn-outline" href="mailto:junnnmo3o@gmail.com">문의하기</a>
+          </div>
+        </div>
+        <div class="hero-mark">
+          <div class="hero-mark-card">
+            <img src="/assets/devlog-logo.png" alt="DevLog Official Emblem">
+          </div>
+        </div>
+      </section>
 
-    <section>
-      <h2 class="section-title">Applications</h2>
-      <div class="grid">
-        <article class="card">
-          <span class="badge">Mobile App · Utility</span>
-          <h2>PortfolioLog</h2>
-          <p>구직자·크리에이터가 이력, 프로젝트, 작품 포트폴리오를 깔끔하게 정리하고 관리하는 모바일 앱입니다.</p>
-          <p class="en">A clean portfolio and career record app for job seekers and creators.</p>
-        </article>
-        <article class="card">
-          <span class="badge">Mobile App · Puzzle</span>
-          <h2>RiddleLog</h2>
-          <p>매일 새로운 퍼즐과 논리 챌린지를 기록하며 즐길 수 있는 글로벌 퍼즐 앱입니다.</p>
-          <p class="en">A daily puzzle and logic challenge app designed for global players.</p>
-        </article>
+      <section id="about" class="block">
+        <div class="section-head">
+          <h2>What We Do</h2>
+          <p>단순하고 오래 쓰이는 디지털 제품을 만듭니다.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Mobile Applications</h3>
+            <p>Android 및 크로스플랫폼(Flutter) 기반으로 실용적인 유틸리티와 퍼즐 앱을 개발·배포합니다.</p>
+          </div>
+          <div class="card">
+            <h3>Web Services</h3>
+            <p>앱과 연계되는 웹 서비스 및 가볍고 빠른 온라인 도구를 구축하고 안정적으로 운영합니다.</p>
+          </div>
+          <div class="card">
+            <h3>Global Standards</h3>
+            <p>국내외 이용자를 위해 다국어 지원, 개인정보 보호 기준 및 스토어 품질 정책을 준수합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="apps" class="block">
+        <div class="section-head">
+          <h2>Applications</h2>
+          <p>데브로그에서 개발·운영 중인 주요 애플리케이션입니다.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge">Mobile App · Utility</span>
+            <h3>PortfolioLog</h3>
+            <p>구직자와 크리에이터가 경력, 프로젝트, 작품 포트폴리오를 한곳에서 깔끔하게 정리하고 관리하는 모바일 앱입니다.</p>
+            <p class="en">A clean career and creative portfolio tracker for job seekers and creators.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Mobile App · Puzzle</span>
+            <h3>RiddleLog</h3>
+            <p>매일 새로운 퍼즐과 논리 챌린지를 기록하며 즐길 수 있는 글로벌 퍼즐 애플리케이션입니다.</p>
+            <p class="en">A daily puzzle and logic challenge app crafted for global players.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-banner">
+        <div>
+          <h3>협업 및 서비스 문의</h3>
+          <p>앱 이용 문의, 오류 제보, 사업 제휴 관련 연락은 공식 지원 이메일로 보내주세요.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:junnnmo3o@gmail.com">junnnmo3o@gmail.com</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="/assets/devlog-icon.png" alt="DevLog Icon">
+            <span>데브로그 (DevLog)</span>
+          </div>
+          <p class="footer-desc">모바일 애플리케이션 및 웹 소프트웨어 개발·공급 스튜디오.<br>Independent Mobile &amp; Web Software Studio in South Korea.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Business Information</h4>
+          <ul class="footer-info">
+            <li><strong>상호</strong> 데브로그(DevLog)</li>
+            <li><strong>대표자</strong> 김준성 (KIM Jun Sung)</li>
+            <li><strong>사업자등록번호</strong> 825-39-01465</li>
+            <li><strong>소재지</strong> 대전광역시 유성구 (Daejeon, Republic of Korea)</li>
+            <li><strong>이메일</strong> junnnmo3o@gmail.com</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Policies &amp; Links</h4>
+          <ul class="footer-links">
+            <li><a href="/">홈 (Home)</a></li>
+            <li><a href="/privacy.html">개인정보처리방침 (Privacy Policy)</a></li>
+            <li><a href="/terms.html">서비스 이용약관 (Terms of Service)</a></li>
+            <li><a href="mailto:junnnmo3o@gmail.com">고객 지원 (Support)</a></li>
+          </ul>
+        </div>
       </div>
-    </section>
-
-    <section class="info-box">
-      <h2 class="section-title">Business &amp; Contact</h2>
-      <ul class="info-list">
-        <li><strong>Business Name</strong> 데브로그 (DevLog)</li>
-        <li><strong>Representative</strong> KIM Jun Sung</li>
-        <li><strong>Location</strong> Daejeon, Republic of Korea</li>
-        <li><strong>Support Email</strong> <a href="mailto:junnnmo3o@gmail.com">junnnmo3o@gmail.com</a></li>
-      </ul>
-    </section>
-
-    <footer>
-      <div>&copy; 2027 DevLog. All rights reserved.</div>
-      <div>
-        <a href="/privacy.html">개인정보처리방침 / Privacy Policy</a>
-        <a href="/terms.html">이용약관 / Terms of Service</a>
+      <div class="footer-bottom">
+        <span>&copy; 2027 DevLog. All rights reserved.</span>
+        <span>Hosted on GitHub Pages</span>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>
