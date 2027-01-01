@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog — Mobile &amp; Web Application Studio</title>
+  <meta name="description" content="Official website of DevLog (데브로그), an independent mobile and web application studio.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .brand { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 20px; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .hero { margin-bottom: 44px; }
+    .hero h1 { font-size: 2rem; line-height: 1.3; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 680px; }
+    .hero .en { margin-top: 8px; font-size: 0.95rem; }
+    .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .card .en { margin-top: 6px; font-size: 0.87rem; }
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 40px;
+    }
+    .info-list { list-style: none; display: grid; gap: 8px; font-size: 0.94rem; color: var(--muted); }
+    .info-list strong { color: var(--text); display: inline-block; min-width: 110px; }
+    .info-list a { color: var(--accent); text-decoration: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Dev<span>Log</span></div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>일상의 기록과 즐거움을 만드는<br>소프트웨어 스튜디오, 데브로그(DevLog)</h1>
+      <p>모바일 애플리케이션과 웹 서비스를 기획·개발하고 운영합니다.</p>
+      <p class="en">DevLog is an independent software studio building and operating practical mobile apps and web services.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Applications</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">Mobile App · Utility</span>
+          <h2>PortfolioLog</h2>
+          <p>구직자·크리에이터가 이력, 프로젝트, 작품 포트폴리오를 깔끔하게 정리하고 관리하는 모바일 앱입니다.</p>
+          <p class="en">A clean portfolio and career record app for job seekers and creators.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Mobile App · Puzzle</span>
+          <h2>RiddleLog</h2>
+          <p>매일 새로운 퍼즐과 논리 챌린지를 기록하며 즐길 수 있는 글로벌 퍼즐 앱입니다.</p>
+          <p class="en">A daily puzzle and logic challenge app designed for global players.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="info-box">
+      <h2 class="section-title">Business &amp; Contact</h2>
+      <ul class="info-list">
+        <li><strong>Business Name</strong> 데브로그 (DevLog)</li>
+        <li><strong>Representative</strong> KIM Jun Sung</li>
+        <li><strong>Location</strong> Daejeon, Republic of Korea</li>
+        <li><strong>Support Email</strong> <a href="mailto:junnnmo3o@gmail.com">junnnmo3o@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <div>&copy; 2027 DevLog. All rights reserved.</div>
+      <div>
+        <a href="/privacy.html">개인정보처리방침 / Privacy Policy</a>
+        <a href="/terms.html">이용약관 / Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
